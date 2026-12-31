@@ -1,0 +1,198 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "metadata": {
+    "revision": 61,
+    "publishedAt": "2026-12-31T10:00:00Z"
+  },
+  "flags": {
+    "key-contains": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "targetingKey"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "user-00000"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "5"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "007"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "true"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "ключ-пользователя"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "key-is-one-of": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "targetingKey"
+              },
+              [
+                "user-00000",
+                "5",
+                "007",
+                "true",
+                "ключ-пользователя"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "rollout-4": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "targetingKey"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "user-00000"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          {
+            "fractional": [
+              [
+                "on",
+                10
+              ],
+              [
+                "off",
+                90
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "rollout-5": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "targetingKey"
+              },
+              [
+                "user-00000",
+                "5"
+              ]
+            ]
+          },
+          "on",
+          {
+            "fractional": [
+              [
+                "on",
+                10
+              ],
+              [
+                "off",
+                90
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

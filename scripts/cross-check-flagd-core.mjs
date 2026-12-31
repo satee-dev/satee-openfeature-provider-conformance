@@ -7,6 +7,7 @@ const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 const manifest = readJson("fixtures/flag-files/manifest.json");
 const rollout = readJson("vectors/rollout.json");
 const rollout10000 = readJson("vectors/rollout-10000.json");
+const targeting = readJson("vectors/targeting.json");
 
 const silent = { debug() {}, info() {}, warn() {}, error() {} };
 const mismatches = [];
@@ -25,11 +26,18 @@ const keyless = { value: false, variant: "off", reason: "DEFAULT", errorCode: un
 
 for (const fixture of manifest.fixtures) {
   const rolledOut = rollout.flags.filter(({ flag }) => fixture.flags?.[flag]?.rollout !== undefined);
-  if (rolledOut.length === 0) continue;
+  const targeted = targeting.flags.filter((entry) => entry.fixture === fixture.file);
+  if (rolledOut.length + targeted.length === 0) continue;
   const core = new FlagdCore(undefined, silent);
   core.setConfigurations(readFileSync(join(root, "fixtures/flag-files", fixture.file), "utf8"));
   for (const { flag, vectors } of rolledOut) {
     crossCheck(core, `${fixture.file} ${flag}`, flag, fixture.flags[flag].rollout, vectors);
+  }
+  for (const { flag, vectors } of targeted) {
+    for (const { id, context, expect } of vectors) {
+      const actual = core.resolveBooleanEvaluation(flag, !expect.value, context, silent);
+      compare(`${fixture.file} ${flag} ${id}`, actual, { ...expect, errorCode: undefined });
+    }
   }
 }
 
@@ -55,4 +63,4 @@ if (mismatches.length > 0) {
   console.error(mismatches.join("\n"));
   process.exit(1);
 }
-console.log(`flagd-core agrees with the rollout vectors on all ${evaluations} evaluations.`);
+console.log(`flagd-core agrees with the rollout and targeting vectors on all ${evaluations} evaluations.`);

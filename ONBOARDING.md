@@ -175,12 +175,13 @@ step:
 - **A browser provider sees what page script sees.** The fake server leaves the `ETag` header out of every response to
   a browser provider. A browser provider never sends `If-None-Match`, so wherever a server provider could get a `304`,
   it gets a `200` with the file.
-- **Evaluate with the step's targeting key.** An `evaluate` step with `targetingKey` passes an evaluation context with
-  that targeting key; one without passes a context with no targeting key.
+- **Evaluate with the step's context.** An `evaluate` step with `targetingKey` passes an evaluation context with that
+  targeting key; one without passes a context with no targeting key. Each member of the step's `attributes` is an
+  attribute of that context, with that name and value, passed with its JSON type; without `attributes`, it has none.
   In an SDK that holds one evaluation context instead of taking one with each evaluation, as the web SDK does, the
-  harness evaluates through the SDK when the step's targeting key matches the context the SDK holds (none, until a
-  `setContext` step sets one). Otherwise it calls the provider's resolution method with the step's context, as the SDK
-  would, and compares what that returns, so an `evaluate` step never changes the SDK's context.
+  harness evaluates through the SDK when the step's targeting key and attributes match the context the SDK holds (none,
+  until a `setContext` step sets a targeting key). Otherwise it calls the provider's resolution method with the step's
+  context, as the SDK would, and compares what that returns, so an `evaluate` step never changes the SDK's context.
 - **Start in the background.** `start` hands the provider to the SDK with the call that waits for it to be ready, and
   runs that call in the background (a thread, fiber or task), so `expectStartup` can ask whether it has returned.
 - **Settle after every step.** Before the next step, wait until every request the provider has started has reached the

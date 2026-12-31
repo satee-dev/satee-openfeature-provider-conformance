@@ -1,0 +1,135 @@
+{
+  "id": "storage-copy-without-rules",
+  "title": "The first file from the network replaces a stored copy of the same revision that has no rules, and names the flags that gained them",
+  "requires": [
+    "storage"
+  ],
+  "sdkKey": "satee_server_7Rq2mXv9KpL4nTz8WbY3cHd6",
+  "page": {
+    "stored": {
+      "fixture": "valid/targeting-v2.json",
+      "ageMs": 60000
+    }
+  },
+  "steps": [
+    {
+      "step": "serve",
+      "file": {
+        "fixture": "valid/targeting.json",
+        "etag": "\"targeting\""
+      }
+    },
+    {
+      "step": "start"
+    },
+    {
+      "step": "expectRequests",
+      "count": 1,
+      "each": {
+        "path": "/v3/b0c0c965477220edb232a9cabcfb54fc/flags.json"
+      }
+    },
+    {
+      "step": "expectStartup",
+      "completed": true
+    },
+    {
+      "step": "expectStatus",
+      "status": "READY",
+      "requires": [
+        "status"
+      ]
+    },
+    {
+      "step": "expectEvents",
+      "events": [
+        {
+          "type": "PROVIDER_READY"
+        },
+        {
+          "type": "PROVIDER_CONFIGURATION_CHANGED",
+          "flagsChanged": [
+            "rollout-4",
+            "targeted"
+          ]
+        }
+      ],
+      "requires": [
+        "events"
+      ]
+    },
+    {
+      "step": "expectLogs",
+      "lines": [],
+      "requires": [
+        "logs"
+      ]
+    },
+    {
+      "step": "evaluate",
+      "flag": "targeted",
+      "type": "boolean",
+      "default": false,
+      "targetingKey": "user-00000",
+      "attributes": {
+        "plan": "pro"
+      },
+      "expect": {
+        "value": true,
+        "reason": "TARGETING_MATCH",
+        "variant": "on"
+      }
+    },
+    {
+      "step": "evaluate",
+      "flag": "targeted",
+      "type": "boolean",
+      "default": true,
+      "targetingKey": "user-00000",
+      "attributes": {
+        "plan": "free"
+      },
+      "expect": {
+        "value": false,
+        "reason": "DEFAULT",
+        "variant": "off"
+      }
+    },
+    {
+      "step": "evaluate",
+      "flag": "rollout-4",
+      "type": "boolean",
+      "default": false,
+      "targetingKey": "user-00000",
+      "attributes": {
+        "groups": [
+          "beta"
+        ]
+      },
+      "expect": {
+        "value": true,
+        "reason": "TARGETING_MATCH",
+        "variant": "on"
+      }
+    },
+    {
+      "step": "evaluate",
+      "flag": "rollout-4",
+      "type": "boolean",
+      "default": true,
+      "targetingKey": "user-00000",
+      "attributes": {
+        "plan": "free"
+      },
+      "expect": {
+        "value": false,
+        "reason": "TARGETING_MATCH",
+        "variant": "off"
+      }
+    },
+    {
+      "step": "expectStorage",
+      "fixture": "valid/targeting.json"
+    }
+  ]
+}

@@ -92,6 +92,31 @@ const refused = [
     says: /rollout-evaluation.*: expect should be/,
   },
   {
+    name: "a scenario whose attributes match no rule but whose answer is on",
+    path: "scenarios/targeting-rules-change.json",
+    change: ({ steps }) => (steps.find((step) => step.attributes && step.expect.value).attributes.plan = "free"),
+    says: /targeting-rules-change.*: expect should be .*"DEFAULT"/,
+  },
+  {
+    name: "a scenario that expects TARGETING_MATCH of a plain flag",
+    path: "scenarios/targeting-rules-change.json",
+    change: ({ steps }) => (steps.find((step) => step.expect?.reason === "STATIC").expect.reason = "TARGETING_MATCH"),
+    says: /targeting-rules-change.*: TARGETING_MATCH needs a boolean evaluation of a flag the served file rolls out or targets/,
+  },
+  {
+    name: "a scenario that expects STATIC of a targeted flag",
+    path: "scenarios/targeting-rules-change.json",
+    change: ({ steps }) =>
+      Object.assign(steps.find((step) => step.flag === "value-added").expect, { value: false, variant: "off", reason: "STATIC" }),
+    says: /targeting-rules-change.*: STATIC needs a flag the served file neither rolls out nor targets/,
+  },
+  {
+    name: "a scenario whose attributes hold a targeting key",
+    path: "scenarios/targeting-rules-change.json",
+    change: ({ steps }) => (steps.find((step) => step.attributes).attributes.targetingKey = "user-00000"),
+    says: /targeting-rules-change\.json: .*targetingKey/,
+  },
+  {
     name: "a vector id listed twice",
     path: VECTORS,
     change: (data) => (vectorsOf(data, "targeted")[1].id = "is-one-of"),
@@ -100,7 +125,7 @@ const refused = [
   {
     name: "a targeted flag without vectors",
     path: VECTORS,
-    change: (data) => data.flags.pop(),
+    change: (data) => data.flags.splice(data.flags.findIndex((entry) => entry.flag === "rollout-4"), 1),
     says: /valid\/targeting\.json rollout-4 is targeted but has no vectors/,
   },
   {

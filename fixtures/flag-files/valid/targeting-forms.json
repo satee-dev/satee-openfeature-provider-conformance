@@ -1,0 +1,405 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "metadata": {
+    "revision": 59,
+    "publishedAt": "2026-12-31T10:00:00Z"
+  },
+  "flags": {
+    "attribute-names": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          {
+            "in": [
+              {
+                "var": "_My-attribute_2"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "_My-attribute_2"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "contains-one-value": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "groups"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "inherited-names": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "constructor"
+              },
+              [
+                "pro",
+                "function Object() { [native code] }"
+              ]
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "constructor"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "function Object() { [native code] }"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          {
+            "in": [
+              {
+                "var": "hasOwnProperty"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "is-one-of-one-value": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "paused-rules": {
+      "state": "DISABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "repeated-value": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro",
+                "pro",
+                "team"
+              ]
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "groups"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "staff"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "several-rules": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "team"
+              ]
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "groups"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "groups"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "staff"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          {
+            "in": [
+              {
+                "var": "region"
+              },
+              [
+                "eu"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    }
+  }
+}

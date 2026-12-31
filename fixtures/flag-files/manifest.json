@@ -385,6 +385,234 @@
       ]
     },
     {
+      "file": "valid/targeting-form-before.json",
+      "expect": "accepted",
+      "flags": {
+        "rollout-4": {
+          "rollout": 10
+        },
+        "rollout-5": {
+          "targeted": true
+        },
+        "rules-gained": {
+          "value": false,
+          "variant": "off",
+          "reason": "STATIC"
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-form-after.json",
+      "expect": "accepted",
+      "flags": {
+        "rollout-4": {
+          "targeted": true
+        },
+        "rollout-5": {
+          "rollout": 10
+        },
+        "rules-gained": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-values.json",
+      "expect": "accepted",
+      "flags": {
+        "contains": {
+          "targeted": true
+        },
+        "is-one-of": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-forms.json",
+      "expect": "accepted",
+      "flags": {
+        "attribute-names": {
+          "targeted": true
+        },
+        "contains-one-value": {
+          "targeted": true
+        },
+        "inherited-names": {
+          "targeted": true
+        },
+        "is-one-of-one-value": {
+          "targeted": true
+        },
+        "paused-rules": {
+          "reason": "DISABLED"
+        },
+        "repeated-value": {
+          "targeted": true
+        },
+        "several-rules": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-long-lists.json",
+      "expect": "accepted",
+      "flags": {
+        "contains-1000": {
+          "targeted": true
+        },
+        "is-one-of-1000": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-key.json",
+      "expect": "accepted",
+      "flags": {
+        "key-contains": {
+          "targeted": true
+        },
+        "key-is-one-of": {
+          "targeted": true
+        },
+        "rollout-4": {
+          "targeted": true
+        },
+        "rollout-5": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-rollout-0.json",
+      "expect": "accepted",
+      "flags": {
+        "rollout-4": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-rollout-100.json",
+      "expect": "accepted",
+      "flags": {
+        "rollout-4": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-v2.json",
+      "expect": "accepted",
+      "flags": {
+        "rollout-4": {
+          "rollout": 10
+        },
+        "targeted": {
+          "value": false,
+          "variant": "off",
+          "reason": "STATIC"
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-before.json",
+      "expect": "accepted",
+      "flags": {
+        "attribute-changed": {
+          "targeted": true
+        },
+        "condition-changed": {
+          "targeted": true
+        },
+        "rollout-4": {
+          "targeted": true
+        },
+        "rollout-5": {
+          "targeted": true
+        },
+        "rule-added": {
+          "targeted": true
+        },
+        "rules-kept": {
+          "targeted": true
+        },
+        "rules-removed": {
+          "targeted": true
+        },
+        "value-added": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
+      "file": "valid/targeting-after.json",
+      "expect": "accepted",
+      "flags": {
+        "attribute-changed": {
+          "targeted": true
+        },
+        "condition-changed": {
+          "targeted": true
+        },
+        "rollout-4": {
+          "targeted": true
+        },
+        "rollout-5": {
+          "targeted": true
+        },
+        "rule-added": {
+          "targeted": true
+        },
+        "rules-kept": {
+          "targeted": true
+        },
+        "rules-removed": {
+          "value": false,
+          "variant": "off",
+          "reason": "STATIC"
+        },
+        "value-added": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
       "file": "broken/truncated.json",
       "expect": "rejected",
       "rule": "not-json",
@@ -478,7 +706,7 @@
       "file": "broken/targeting.json",
       "expect": "rejected",
       "rule": "targeting",
-      "why": "a flag's rule compares with ==, and its last element is \"off\""
+      "why": "a flag's rule compares with =="
     },
     {
       "file": "broken/targeting-empty.json",
@@ -575,6 +803,348 @@
       "expect": "rejected",
       "rule": "targeting",
       "why": "a rule's result is off instead of on"
+    },
+    {
+      "file": "broken/targeting-if-object.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a flag's if is an object, not an array"
+    },
+    {
+      "file": "broken/targeting-if-empty.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a flag's if is empty"
+    },
+    {
+      "file": "broken/targeting-if-no-rule.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a flag's if has a last element and no rule"
+    },
+    {
+      "file": "broken/targeting-if-no-last.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a flag's if has a rule and no last element"
+    },
+    {
+      "file": "broken/targeting-if-extra-key.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a flag's targeting has a fractional next to its if"
+    },
+    {
+      "file": "broken/targeting-if-default-on.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a targeted flag has defaultVariant on"
+    },
+    {
+      "file": "broken/targeting-if-disabled.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a DISABLED flag's rule gives off instead of on"
+    },
+    {
+      "file": "broken/targeting-rule-no-result.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a flag's first rule has no result"
+    },
+    {
+      "file": "broken/targeting-rule-true.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's result is true instead of on"
+    },
+    {
+      "file": "broken/targeting-second-rule-off.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second rule's result is off instead of on"
+    },
+    {
+      "file": "broken/targeting-last-on.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a targeted flag's last element is on"
+    },
+    {
+      "file": "broken/targeting-last-off.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a targeted flag's last element is off, not null"
+    },
+    {
+      "file": "broken/targeting-last-false.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a targeted flag's last element is false"
+    },
+    {
+      "file": "broken/targeting-last-if.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a targeted flag's last element is another if"
+    },
+    {
+      "file": "broken/targeting-last-relative-weights.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the weights of the rollout after a flag's rules are 1 and 9, which do not sum to 100"
+    },
+    {
+      "file": "broken/targeting-last-bucketing-value.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the rollout after a flag's rules names what to bucket on"
+    },
+    {
+      "file": "broken/targeting-other-operator.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's condition is a starts_with"
+    },
+    {
+      "file": "broken/targeting-and.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's condition is inside an and"
+    },
+    {
+      "file": "broken/targeting-or.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's condition is inside an or"
+    },
+    {
+      "file": "broken/targeting-not.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's condition is inside a !"
+    },
+    {
+      "file": "broken/targeting-second-rule-operator.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second rule's condition is a starts_with"
+    },
+    {
+      "file": "broken/targeting-in-extra-key.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's condition has a some next to its in"
+    },
+    {
+      "file": "broken/targeting-in-extra-element.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's in has a third element"
+    },
+    {
+      "file": "broken/targeting-some-extra-element.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's some has a third element"
+    },
+    {
+      "file": "broken/targeting-merge-extra-element.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's merge joins two attributes"
+    },
+    {
+      "file": "broken/targeting-entry-extra-key.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" has an == next to its ==="
+    },
+    {
+      "file": "broken/targeting-entry-extra-element.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" compares with an === of three elements"
+    },
+    {
+      "file": "broken/targeting-var-extra-key.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's var has a merge next to it"
+    },
+    {
+      "file": "broken/targeting-attribute-empty.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name is empty"
+    },
+    {
+      "file": "broken/targeting-attribute-dotted.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name has a dot"
+    },
+    {
+      "file": "broken/targeting-attribute-too-long.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name has 65 characters"
+    },
+    {
+      "file": "broken/targeting-attribute-number.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name is a number"
+    },
+    {
+      "file": "broken/targeting-attribute-digit-first.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name starts with a digit"
+    },
+    {
+      "file": "broken/targeting-attribute-non-ascii.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name has a letter outside ASCII"
+    },
+    {
+      "file": "broken/targeting-attribute-line-break.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's attribute name ends in a line break, which $ in some regular expressions allows"
+    },
+    {
+      "file": "broken/targeting-attribute-array.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's var is an array holding the attribute name"
+    },
+    {
+      "file": "broken/targeting-attribute-default.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's var is an array with a default after the attribute name"
+    },
+    {
+      "file": "broken/targeting-contains-attribute-dotted.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the attribute name of a \"contains\" has a dot"
+    },
+    {
+      "file": "broken/targeting-values-empty.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "an \"is one of\" has no values"
+    },
+    {
+      "file": "broken/targeting-values-string.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the values of an \"is one of\" are a string, which makes in a substring test"
+    },
+    {
+      "file": "broken/targeting-value-empty.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of an \"is one of\" is an empty string"
+    },
+    {
+      "file": "broken/targeting-value-number.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of an \"is one of\" is a number"
+    },
+    {
+      "file": "broken/targeting-value-boolean.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of an \"is one of\" is a boolean"
+    },
+    {
+      "file": "broken/targeting-value-null.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of an \"is one of\" is null"
+    },
+    {
+      "file": "broken/targeting-value-list.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of an \"is one of\" is a list"
+    },
+    {
+      "file": "broken/targeting-contains-values-empty.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" has no values"
+    },
+    {
+      "file": "broken/targeting-contains-values-object.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the or of a \"contains\" is an object, not an array"
+    },
+    {
+      "file": "broken/targeting-contains-value-empty.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of a \"contains\" is an empty string"
+    },
+    {
+      "file": "broken/targeting-contains-value-number.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of a \"contains\" is a number"
+    },
+    {
+      "file": "broken/targeting-contains-value-boolean.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of a \"contains\" is a boolean"
+    },
+    {
+      "file": "broken/targeting-contains-value-null.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of a \"contains\" is null"
+    },
+    {
+      "file": "broken/targeting-contains-value-list.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "the second value of a \"contains\" is a list"
+    },
+    {
+      "file": "broken/targeting-contains-no-merge.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" reads its attribute without merge"
+    },
+    {
+      "file": "broken/targeting-contains-no-or.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" compares with its one value without or"
+    },
+    {
+      "file": "broken/targeting-contains-loose-equals.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" compares with == instead of ==="
+    },
+    {
+      "file": "broken/targeting-contains-in.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" compares with in instead of ==="
+    },
+    {
+      "file": "broken/targeting-contains-named-entry.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a \"contains\" compares a member of each entry, not the entry"
     },
     {
       "file": "broken/duplicate-in-targeting.json",

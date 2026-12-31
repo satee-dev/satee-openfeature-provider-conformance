@@ -1,0 +1,248 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "metadata": {
+    "revision": 64,
+    "publishedAt": "2026-12-31T10:00:00Z"
+  },
+  "flags": {
+    "attribute-changed": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "condition-changed": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "rollout-4": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          {
+            "fractional": [
+              [
+                "on",
+                10
+              ],
+              [
+                "off",
+                90
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "rollout-5": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          {
+            "fractional": [
+              [
+                "on",
+                10
+              ],
+              [
+                "off",
+                90
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "rule-added": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "rules-kept": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro",
+                "team"
+              ]
+            ]
+          },
+          "on",
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "groups"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "beta"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "rules-removed": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "value-added": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    }
+  }
+}
