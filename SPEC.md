@@ -89,11 +89,11 @@ This section is about a server provider's key. A public-key provider's is under 
   file's `ETag`, unchanged. After it rejects a file, it may send the latest rejected file's `ETag` instead, until it
   accepts another file; a `304` for a rejected file is then a failed poll, not a success. Source: contract (the held
   file's `ETag`); owner decision, 2026-11-30 (the rejected file's `ETag`).
+- An `ETag` may be weak (`W/"..."`). The `W/` is part of its value: wherever this page compares two ETags, it compares
+  them as whole strings, `W/` included. Source: owner decision, 2026-12-31.
 - The edge sends an `ETag` with every `200`. A `200` without one is unspecified, except whether its rejection is logged
   (see Polling). Source: contract (an `ETag` on every `200`); owner decision, 2026-12-01 (logging a rejection without
   one).
-- The `ETag` may be weak (`W/"..."`), as it is when the edge compresses the file. The provider sends it back with its
-  `W/`, unchanged like any other. Source: owner decision, 2026-12-31.
 - A request that has not delivered its whole body 5 s after it was sent is abandoned and counts as a failed poll.
   Source: owner decision, 2026-11-30.
 - There is never more than one request in flight. Source: owner decision, 2026-11-30.
