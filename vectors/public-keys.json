@@ -5,7 +5,7 @@
       "option": "satee_client_7Rq2mXv9KpL4nTz8WbY3cHd6",
       "expect": {
         "outcome": "accepted",
-        "path": "/v2/c51592ec9a9486ce36157ffb2d31d0e8/flags.json"
+        "path": "/v3/c51592ec9a9486ce36157ffb2d31d0e8/flags.json"
       }
     },
     {
@@ -13,7 +13,7 @@
       "option": "satee_client_9xKmP2qRsT4uVwXyZaBcDeFg",
       "expect": {
         "outcome": "accepted",
-        "path": "/v2/8646289850c582b5ec038866a5a07d23/flags.json"
+        "path": "/v3/8646289850c582b5ec038866a5a07d23/flags.json"
       }
     },
     {
@@ -51,7 +51,7 @@
       "env": "satee_client_9xKmP2qRsT4uVwXyZaBcDeFg",
       "expect": {
         "outcome": "accepted",
-        "path": "/v2/c51592ec9a9486ce36157ffb2d31d0e8/flags.json"
+        "path": "/v3/c51592ec9a9486ce36157ffb2d31d0e8/flags.json"
       }
     },
     {

@@ -31,6 +31,13 @@
         },
         {
           "type": "object",
+          "description": "A targeted flag: vectors/targeting.json lists this fixture and flag, with evaluation contexts and what a boolean evaluation with each one returns.",
+          "required": ["targeted"],
+          "additionalProperties": false,
+          "properties": { "targeted": { "const": true } }
+        },
+        {
+          "type": "object",
           "description": "Any evaluation returns the caller's default with reason DISABLED and no error code.",
           "required": ["reason"],
           "additionalProperties": false,

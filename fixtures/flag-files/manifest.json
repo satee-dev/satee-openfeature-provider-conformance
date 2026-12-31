@@ -370,6 +370,21 @@
       ]
     },
     {
+      "file": "valid/targeting.json",
+      "expect": "accepted",
+      "flags": {
+        "rollout-4": {
+          "targeted": true
+        },
+        "targeted": {
+          "targeted": true
+        }
+      },
+      "absent": [
+        "base-only"
+      ]
+    },
+    {
       "file": "broken/truncated.json",
       "expect": "rejected",
       "rule": "not-json",
@@ -463,7 +478,7 @@
       "file": "broken/targeting.json",
       "expect": "rejected",
       "rule": "targeting",
-      "why": "a flag's targeting is an if rule, not fractional"
+      "why": "a flag's rule compares with ==, and its last element is \"off\""
     },
     {
       "file": "broken/targeting-empty.json",
@@ -554,6 +569,12 @@
       "expect": "rejected",
       "rule": "targeting",
       "why": "a DISABLED flag's fractional lists off before on"
+    },
+    {
+      "file": "broken/targeting-rule-off.json",
+      "expect": "rejected",
+      "rule": "targeting",
+      "why": "a rule's result is off instead of on"
     },
     {
       "file": "broken/duplicate-in-targeting.json",

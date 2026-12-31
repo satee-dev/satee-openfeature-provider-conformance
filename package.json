@@ -6,7 +6,7 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node --test \"scripts/*.test.mjs\"",
     "generate:rollout-10000": "node scripts/generate-rollout-10000.mjs",
     "cross-check": "node scripts/cross-check-flagd-core.mjs && node scripts/cross-check-path-ids.mjs"
   },

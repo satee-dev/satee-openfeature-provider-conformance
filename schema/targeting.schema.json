@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/satee-dev/satee-openfeature-provider-conformance/schema/targeting.schema.json",
+  "title": "Targeting vectors",
+  "description": "Targeted flags of the accepted fixtures, each with evaluation contexts and what a boolean evaluation gives for each. The manifest lists each of these flags as targeted under its fixture, and every flag it lists so is here.",
+  "type": "object",
+  "required": ["flags"],
+  "additionalProperties": false,
+  "properties": {
+    "flags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["fixture", "flag", "vectors"],
+        "additionalProperties": false,
+        "properties": {
+          "fixture": { "type": "string", "pattern": "^valid/[a-z0-9]+(-[a-z0-9]+)*\\.json$", "description": "The accepted fixture that holds the flag, a path under fixtures/flag-files/." },
+          "flag": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+          "vectors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "context", "expect"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+                "context": {
+                  "type": "object",
+                  "description": "The evaluation context: targetingKey is its targeting key, of any JSON type, and every other member an attribute of that name and value. Without a targetingKey member, the context has no targeting key."
+                },
+                "requires": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": { "const": "non-string-targeting-key" },
+                  "description": "Capabilities from capabilities.json this needs."
+                },
+                "expect": {
+                  "description": "What a boolean evaluation returns, whatever the caller's default, with no error code.",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": ["value", "variant", "reason"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "value": { "const": true },
+                        "variant": { "const": "on" },
+                        "reason": { "const": "TARGETING_MATCH" }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": ["value", "variant", "reason"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "value": { "const": false },
+                        "variant": { "const": "off" },
+                        "reason": { "enum": ["TARGETING_MATCH", "DEFAULT"] }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

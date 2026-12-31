@@ -4,8 +4,9 @@ A Satee provider in a new language is done when its harness runs this suite and 
 skipped for a capability its provider lacks (see Capabilities and reporting). This page says how to pin the suite, which
 test seams the provider needs, and what the harness does.
 
-Server providers and public-key providers (see SPEC.md) run the same scenarios, fixtures and rollout vectors. They
-differ in the key vectors and path ID vectors they read and in the key a check starts with, as each section below says.
+Server providers and public-key providers (see SPEC.md) run the same scenarios, fixtures, rollout vectors and targeting
+vectors. They differ in the key vectors and path ID vectors they read and in the key a check starts with, as each
+section below says.
 
 ## Pin the suite
 
@@ -21,6 +22,7 @@ too. The harness reads these files:
 | `vectors/public-path-ids.json` | the same bodies and the path ID and request path each one gives as a public key         |
 | `vectors/rollout.json`         | targeting keys and their variant per flag and share, and contexts without a key         |
 | `vectors/rollout-10000.json`   | 10,000 targeting keys and their variant at 10% and 50%                                  |
+| `vectors/targeting.json`       | targeted flags of the fixtures, evaluation contexts, and what each one gives            |
 | `fixtures/flag-files/`         | `manifest.json`, and the valid and broken flag files it and the scenarios name          |
 | `scenarios/*.json`             | HTTP scenarios on a virtual clock                                                       |
 | `capabilities.json`            | the capability tags a scenario or step can require                                      |
@@ -69,6 +71,7 @@ capability.
   by its `id`, a step by the scenario `id`, its position counted from 1 and its kind (for example
   `startup-403 #5 expectStatus`), a fixture by its `file`, a vector by its `id`, and a rollout evaluation by its
   fixture's `file`, its flag, and its vector's or keyless context's `id`, or its `targetingKey` for `vectors/rollout-10000.json`.
+  A targeting vector is named by its `fixture`, its `flag` and its `id`.
   The simplest way is one test per step; if a whole scenario is one test, report it as pending whenever any of its
   steps was skipped, while its other steps still run and can fail it.
 - A check the provider fails for a known reason is marked as a known failure in the test runner, with a link to an
@@ -137,13 +140,20 @@ Each fixture runs as a short scenario, with the same step semantics as the scena
 3. Evaluate and compare:
    - `accepted`: each flag in `flags` evaluates as a boolean as listed. Pass the opposite of the listed value as the
      default; for a `DISABLED` flag pass any default and expect it back with reason `DISABLED` and no error code. Each key in `absent`
-     gives `FLAG_NOT_FOUND`. Without a `rollout` entry, evaluate with no targeting key.
+     gives `FLAG_NOT_FOUND`. Unless a flag is listed with `rollout` or `targeted`, evaluate it with no targeting key and
+     no attributes.
      A flag listed as `rollout: N` is one of the flags in `vectors/rollout.json`, rolled out to N. Evaluate it once with
      each of that flag's vectors' `targetingKey`, passing the opposite of `expect[N]` as the default, and expect that variant, `true` for
      `on` and `false` for `off`, with reason `TARGETING_MATCH` and no error code. Evaluate it once with each `keyless`
      context, passing `true` as the default, and expect `false`, variant `off` and reason `DEFAULT` with no error code.
      When it is the flag of `vectors/rollout-10000.json` and that file lists N in `shares`, evaluate it with each of its
      keys the same way, against the same provider: one fresh provider per fixture, not per key.
+     A flag listed as `targeted` has its evaluations in `vectors/targeting.json`, under the fixture's `file` and the
+     flag's key. Evaluate it once with each vector's `context`: `targetingKey` is the context's targeting key, and every
+     other member an attribute with that name and value, passed with its JSON type. Pass the opposite of `expect.value`
+     as the default, and expect the listed value, variant and reason with no error code. A vector's `requires` works as
+     a scenario's does. In an SDK that holds one evaluation context, call the provider's resolution method with the
+     vector's context, as an `evaluate` step does (see Scenarios).
    - `rejected`: every flag in base evaluates as it did before, the status is still `READY`, since one failed poll
      does not make a provider `STALE`, and the lines logged at `info` or above since `start` are exactly one
      `file-rejected` at `warn`. The status check needs `status` and the log check needs `logs`.

@@ -20,7 +20,7 @@
       "step": "expectRequests",
       "count": 1,
       "each": {
-        "path": "/v2/b0c0c965477220edb232a9cabcfb54fc/flags.json"
+        "path": "/v3/b0c0c965477220edb232a9cabcfb54fc/flags.json"
       }
     },
     {

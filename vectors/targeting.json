@@ -1,0 +1,190 @@
+{
+  "flags": [
+    {
+      "fixture": "valid/targeting.json",
+      "flag": "targeted",
+      "vectors": [
+        {
+          "id": "is-one-of",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "ops",
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-one-string",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "staff"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-part-of-string",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "beta-testers"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "is-one-of-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "is-one-of-zero",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 0
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "no-attributes",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "keyless-match",
+          "context": {
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-in-rollout",
+          "context": {
+            "targetingKey": "user-00040",
+            "plan": "free"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "free"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-match",
+          "context": {
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-no-match",
+          "context": {
+            "plan": "free"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-key-no-match",
+          "context": {
+            "targetingKey": 5,
+            "plan": "free"
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    }
+  ]
+}

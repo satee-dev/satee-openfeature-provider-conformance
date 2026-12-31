@@ -23,6 +23,8 @@ Every constant and rule below ends with its source, or sits under a heading or t
   suite proposed a rule, taken from the Node provider's README or chosen for the suite, or the owner set it, on that
   date. A decision that reverses an earlier rule, whatever its source, names it, and the earlier rule stays described
   next to the new one.
+- **Satee's rule, YYYY-MM-DD**: a rule of the flag file format, or of how a provider reads and answers from it, that
+  Satee set on that date. One that replaces an earlier rule names it, as a decision does.
 
 Some cases are left **unspecified**: the suite never tests them, and a provider may handle them as it likes, as long
 as every other rule on this page still holds.
@@ -73,15 +75,21 @@ This section is about a server provider's key. A public-key provider's is under 
 
 ## The flag file request
 
-- The provider reads `<host>/v2/<path_id>/flags.json`. `path_id` is the first 32 lowercase hex characters of
+- The provider reads `<host>/v3/<path_id>/flags.json`. `path_id` is the first 32 lowercase hex characters of
   `SHA-256("satee-flags-v1:" + body)`, where `body` is the key's body. The `v1` inside the hashed string belongs to
   the path ID and stays as it is; only the first path segment names the file format. Source: contract (the path ID);
-  owner decision, 2026-12-02 (the `/v2/` file).
-- The edge publishes the same flags under `/v1/` too, for providers released before the `/v2/` file. A `/v1/` file has
-  no `targeting`, and a flag rolled out to a share of users appears there as off for everyone. A provider following
-  this page never reads `/v1/`. Source: owner decision, 2026-12-02. Before that decision providers read
-  `<host>/v1/<path_id>/flags.json`, under the rule that no flag has `targeting` (see Checking a file). Source of that
-  rule: contract.
+  Satee's rule, 2026-12-31 (the `/v3/` file).
+- The same flags are published under `/v2/` and `/v1/` too, for older providers. A provider following this page reads
+  neither. Neither file holds any rules, and neither turns a targeted flag (see Checking a file) on for anyone its rules
+  and its share would not. Source: Satee's rule, 2026-12-31, except where marked.
+  - `/v2/` is read by providers released before targeting. A targeted flag whose last element is `null` appears there
+    as a plain flag that is off, and one that ends in a rollout as a flag rolled out to the same share. From 2026-12-02
+    until 2026-12-31 this page had providers read `<host>/v2/<path_id>/flags.json`. Source of that rule: owner decision,
+    2026-12-02.
+  - `/v1/` is read by providers released before rollouts. No flag in it has `targeting`: a flag rolled out to a share
+    of users, and every targeted flag, appears there as off for everyone. Source: owner decision, 2026-12-02 (rolled-out
+    flags). Before that decision providers read `<host>/v1/<path_id>/flags.json`, under the rule that no flag has
+    `targeting` (see Checking a file). Source of that rule: contract.
 - The request is a `GET` without a query string; the edge refuses any query string with `403`. Source: contract.
 - It sends `User-Agent: satee-openfeature-<language>/<version>`, where `<language>` is a lowercase name such as `node`
   or `ruby` and `<version>` is the provider package's version. Source: owner.
@@ -109,17 +117,22 @@ A `200` response is accepted only if all of these hold. Source: contract, unless
 - Every flag has a `state` of `"ENABLED"` or `"DISABLED"` and a `defaultVariant` of `"on"` or `"off"`.
 - Every flag's `variants` has exactly the keys `on` and `off`, with `on` `true` and `off` `false`. Source: contract
   (the two variants); owner decision, 2026-11-30 (that other values or extra variants reject the file).
-- A flag either has no `targeting` key, or it is rolled out: its `targeting` is equal, key order ignored, to
-  `{"fractional": [["on", N], ["off", W]]}`, where N and W are integers from 0 to 100 that sum to 100, and its
-  `defaultVariant` is `"off"`. N is the flag's share. Any other `targeting` rejects the file, whatever the flag's
-  `state`, among them: `{}`, `null`, another operator or an extra key next to `fractional`, a first element saying
-  what to bucket on, `off` before `on`, more or fewer than two buckets, other variant names, weights that are missing,
-  negative, not integers or do not sum to 100, and `defaultVariant: "on"` with `targeting`. A weight written as a
-  whole number with a fraction or exponent, such as `10.0` or `1e1`, is unspecified. Source: owner decision, 2026-12-02. Writing every share in exactly one way
-  keeps the rule exact for every provider, and keeps a provider from running other JSON Logic taken from a file.
-  The app writes a rolled-out flag only for shares from 1 to 99; at 0 and 100 it writes a plain flag with
-  `defaultVariant` `"off"` or `"on"`, but a provider accepts the rolled-out form at 0 and 100 too. Source: owner
-  decision, 2026-12-02.
+- A flag has no `targeting` key, or its `targeting` has exactly one of the two forms below, rolled out or targeted, and
+  its `defaultVariant` is `"off"`. Any other `targeting` rejects the file, whatever the flag's `state`, among them `{}`,
+  `null`, another operator, an extra key next to `fractional` or `if`, and `defaultVariant: "on"` with `targeting`.
+  Source: owner decision, 2026-12-02 (the rolled-out form, and that anything else rejects the file); Satee's rule,
+  2026-12-31 (the targeted form). Writing every flag in exactly one way keeps the rule exact for every provider, and
+  keeps a provider from running other JSON Logic taken from a file.
+  - **Rolled out:** `{"fractional": [["on", N], ["off", W]]}`, where N and W are integers from 0 to 100 that sum to 100.
+    N is the flag's share. Among what rejects the file: a first element saying what to bucket on, `off` before `on`,
+    more or fewer than two buckets, other variant names, and weights that are missing, negative, not integers or do not
+    sum to 100. A weight written as a whole number with a fraction or exponent, such as `10.0` or `1e1`, is
+    unspecified. The app writes a rolled-out flag only for shares from 1 to 99; at 0 and 100 it writes a plain flag with
+    `defaultVariant` `"off"` or `"on"`, but a provider accepts the rolled-out form at 0 and 100 too. Source: owner
+    decision, 2026-12-02.
+  - **Targeted:** `{"if": [C1, "on", C2, "on", ..., LAST]}`, described under Rules.
+- Before 2026-12-31 the rolled-out form was the only `targeting` a provider accepted, and an `if` rejected the file.
+  Source of that rule: owner decision, 2026-12-02. A `/v2/` file still follows it.
   Before 2026-12-02 no flag had a `targeting` key, not even an empty `{}`, and any `targeting` rejected the file.
   Source of that rule: contract ("No `targeting`"); that it rejected the file was an owner decision, 2026-11-30.
   A `/v1/` file still follows it.
@@ -136,10 +149,64 @@ lower revision counts as a failed poll rather than being skipped silently).
 
 A flag whose `state` is `"DISABLED"` does not make the file fail; it is evaluated as disabled (see Evaluation).
 The contract says the app never writes one. Source: owner decision, 2026-11-30. The same holds for a rolled-out flag
-whose `state` is `"DISABLED"`. Source: owner decision, 2026-12-02.
+whose `state` is `"DISABLED"`. Source: owner decision, 2026-12-02. And for a targeted one. Source: Satee's rule,
+2026-12-31.
 
 Other keys on a flag, `$schema` and `metadata.publishedAt` are not read. Source: owner decision, 2026-11-30. A file with
-the same revision as the one held but different flags is unspecified.
+the same revision as the one held but different flags is unspecified, except for the first file after a stored copy (see
+The stored copy).
+
+### Rules
+
+Source: Satee's rule, 2026-12-31, for this whole section.
+
+A targeted flag's `targeting` is an object whose only key is `if`. Its value is an array of odd length, at least 3:
+one or more rules, then one last element.
+
+- **A rule** is two elements: a condition, then the string `"on"`.
+- **The last element** says what everyone gets whom no rule matches: `null`, which is off, or the rolled-out form,
+  `{"fractional": [["on", N], ["off", W]]}`, under the same rules as above. The app writes `null` for off and the
+  rolled-out form only for shares from 1 to 99, but a provider accepts it at 0 and 100 too. When everyone else gets
+  `on`, the rules change nothing and the app writes a plain flag.
+- **A condition** has exactly one of two shapes, where ATTR is the attribute's name and V1, V2 and so on are values:
+  - **is one of:** `{"in": [{"var": "ATTR"}, ["V1", "V2", ...]]}`. The values are always an array, even a single one:
+    JSON Logic's `in` with a string there is a substring test.
+  - **contains:** `{"some": [{"merge": [{"var": "ATTR"}]}, {"or": [E1, E2, ...]}]}`, where E1, E2 and so on are `{"===":
+    [{"var": ""}, "V1"]}`, `{"===": [{"var": ""}, "V2"]}` and so on, one for each value. The `or` is always there, even
+    around a single value. `merge` makes a string a list of one entry, and `===` compares each entry without converting
+    it.
+- **ATTR** is a string that matches `^[A-Za-z_][A-Za-z0-9_-]{0,63}$` as a whole: 1 to 64 ASCII letters, digits, `_` and
+  `-`, starting with a letter or `_`. It has no dot, since JSON Logic's `var` reads one as a path into the context.
+- **Values** are non-empty strings, at least one in every condition. The same value twice is accepted; it changes no
+  answer. A provider checks neither how many rules or values a flag has nor how long a value is.
+
+For example, a flag for everyone whose `plan` is one of `pro` and `team`, everyone whose `groups` contains `beta`, and
+10% of everyone else:
+
+```json
+{
+  "state": "ENABLED",
+  "variants": {"on": true, "off": false},
+  "defaultVariant": "off",
+  "targeting": {"if": [
+    {"in": [{"var": "plan"}, ["pro", "team"]]}, "on",
+    {"some": [{"merge": [{"var": "groups"}]}, {"or": [{"===": [{"var": ""}, "beta"]}]}]}, "on",
+    {"fractional": [["on", 10], ["off", 90]]}
+  ]}
+}
+```
+
+Anything else rejects the file. Among it:
+
+- an `if` that is not an array, is empty, holds no rule or has no last element;
+- a rule whose result is missing or is anything but `"on"`, `"off"` included;
+- a last element that is `"on"`, `"off"`, a boolean or another `if`, or a rollout the rolled-out form would refuse;
+- another operator, `and`, `or` and `!` around a condition included, an extra key next to an operator, or an extra
+  element in its array;
+- an attribute name that is empty, dotted, too long or not a string, or a `var` written as an array or with a default;
+- a list of values that is empty or not an array, or a value that is empty, a number, a boolean, `null` or anything
+  else that is not a string;
+- a "contains" without its `merge` or its `or`, or with `==` or `in` in place of `===`.
 
 ## Startup
 
@@ -234,12 +301,15 @@ statuses and error codes is an owner decision, 2026-11-30, except where marked.
   with `flagsChanged` listing, in any order, every key:
   - that was added or removed;
   - whose `state` changed;
-  - that is `ENABLED` in both files and whose `defaultVariant` changed, whose share changed, or that went from plain to
-    rolled out or back.
+  - that is `ENABLED` in both files and whose `defaultVariant` changed, whose share changed, whose rules changed, or
+    that went from one of plain, rolled out and targeted to another. A targeted flag's share is that of the rollout its
+    `targeting` ends in; going between such a rollout and `null` counts as a changed share.
 
-  When no key changed, it emits nothing. A flag `DISABLED` in both files whose share changed, or that went between
-  plain and rolled out, is unspecified. Source: owner (the host can find out which keys changed); owner decision,
-  2026-12-02 (shares, and going between plain and rolled out); the rest is an owner decision, 2026-11-30.
+  When no key changed, it emits nothing. A flag `DISABLED` in both files whose share or rules changed, or that went
+  between plain, rolled out and targeted, is unspecified. So is a flag whose rules are written differently but match
+  the same contexts, such as the same rules or values in another order. Source: owner (the host can find out which keys
+  changed); owner decision, 2026-12-02 (shares, and going between plain and rolled out); Satee's rule, 2026-12-31
+  (targeted flags and their rules); the rest is an owner decision, 2026-11-30.
 - The first file a provider loads emits `PROVIDER_READY` and no `PROVIDER_CONFIGURATION_CHANGED`, also when it
   arrives after startup ended without a file. A later poll that both recovers and replaces held flags emits both
   events, in either order. Source: owner decision, 2026-11-30.
@@ -294,9 +364,9 @@ not a timeout or a `503`, and adds load when the service is struggling.
 Evaluation reads the flags held in memory and never makes a request or waits on one, including while a request is in
 flight. Source: owner.
 
-The first row that matches applies. A plain flag is one without `targeting`; a rolled-out flag has the `targeting`
-described under Checking a file, with its share N. The targeting key is the one in the evaluation context the SDK hands
-the provider.
+The first row that matches applies. A plain flag is one without `targeting`; a rolled-out flag and a targeted flag have
+the `targeting` forms described under Checking a file. A usable targeting key is a non-empty string. The targeting key
+and the attributes are those in the evaluation context the SDK hands the provider.
 
 | Case                                                                               | Value             | Variant           | Reason            | Error code           |
 | ---------------------------------------------------------------------------------- | ----------------- | ----------------- | ----------------- | -------------------- |
@@ -307,31 +377,80 @@ the provider.
 | flag asked for as string, number or object                                         | caller's default  | none              | `ERROR`           | `TYPE_MISMATCH`      |
 | rolled-out flag asked for as boolean, targeting key a non-empty string             | the variant value | by bucket (below) | `TARGETING_MATCH` | none                 |
 | rolled-out flag asked for as boolean, targeting key missing, empty or not a string | `false`           | `off`             | `DEFAULT`         | none                 |
+| targeted flag asked for as boolean, a rule matches (see Matching rules)            | `true`            | `on`              | `TARGETING_MATCH` | none                 |
+| targeted flag asked for as boolean, no rule matches, last element `null`           | `false`           | `off`             | `DEFAULT`         | none                 |
+| targeted flag asked for as boolean, no rule matches, rollout last, usable targeting key | the variant value | by bucket (below) | `TARGETING_MATCH` | none            |
+| targeted flag asked for as boolean, no rule matches, rollout last, no usable targeting key | `false`   | `off`             | `DEFAULT`         | none                 |
 | plain flag asked for as boolean                                                    | the variant value | `on` or `off`     | `STATIC`          | none                 |
 
 Sources: owner (missing flags and type mismatches return the standard errors with the caller's default); owner decision,
 2026-12-02 (the `PROVIDER_FATAL` row); owner decision, 2026-11-30 (the `PROVIDER_NOT_READY` and `DISABLED` rows, and `STATIC`, the reason flagd gives a flag without
-targeting); owner decision, 2026-12-02 (the two rolled-out rows).
+targeting); owner decision, 2026-12-02 (the two rolled-out rows); Satee's rule, 2026-12-31 (the four targeted rows).
 
 `TARGETING_MATCH` is what flagd gives any targeting result. A caller without a usable targeting key gets the flag's
 own `off` value, not its default and not an error: an error code would make both the Node and the Ruby SDK replace the
 value with the caller's default, so a caller passing `true` would switch a 10% rollout on for every keyless request,
-and would run error hooks on each one. Since a rolled-out flag's weights always sum to 100, `DEFAULT` on a rolled-out
-flag always means the targeting key was missing, empty or not a string. A number, such as a numeric user ID, is not a
-string and counts as missing. Source: owner decision, 2026-12-02.
+and would run error hooks on each one. A number, such as a numeric user ID, is not a string and counts as missing.
+Source: owner decision, 2026-12-02.
 
-At 0 and 100 the app writes plain flags (see Checking a file), so keyless callers get `off` at every share from 1 to
-99 and `on` at 100: going from 99% to 100% switches them on, going from 0% to 1% leaves them off. Source: owner
-decision, 2026-12-02.
+Since a rollout's weights always sum to 100, `DEFAULT` on a rolled-out flag always means the targeting key was missing,
+empty or not a string. On a targeted flag it always means that no rule matched and that either everyone else is off (the
+last element is `null`) or the rollout at the end had no usable targeting key. Source: owner decision, 2026-12-02
+(rolled-out flags); Satee's rule, 2026-12-31 (targeted flags).
+
+At 0 and 100 the app writes a flag without rules as a plain flag (see Checking a file), so keyless callers get `off` at
+every share from 1 to 99 and `on` at 100: going from 99% to 100% switches them on, going from 0% to 1% leaves them off.
+Source: owner decision, 2026-12-02.
 
 Held flags are served the same way while the provider is `STALE` or `ERROR`. Source: owner.
 
+### Matching rules
+
+Source: Satee's rule, 2026-12-31, for this whole section.
+
+- A targeted flag is `on` when any of its rules matches. Rules are read in order and the first match answers, but since
+  every rule gives `on`, their order changes no answer.
+- ATTR names an attribute at the top level of the evaluation context, compared exactly, case included. `targetingKey`
+  names the OpenFeature targeting key, wherever and under whatever name the SDK keeps it. An attribute the context does
+  not itself hold is missing, whatever a language's objects inherit, so `constructor` is missing unless the host passes
+  it. Two names are accepted in a file but what they match is unspecified: `__proto__`, and another name under which an
+  SDK keeps the targeting key, such as `targeting_key`.
+- **is one of** matches when the attribute is a string equal to one of the values. Any other attribute matches nothing:
+  a missing one, `null`, a number, a boolean, a list, even one that holds a value, or an object.
+- **contains** matches when the attribute is a list with an entry that is a string equal to one of the values, any one
+  of them, or is itself a string equal to one of the values: one string counts as a list of one entry. Entries that are
+  not strings are skipped, and a list inside the list is not looked into. Any other attribute matches nothing: a
+  missing one, `null`, a number, a boolean or an object. A string is never searched for a value inside it: `beta` does
+  not match `beta-testers`.
+- Two strings are equal when they have the same code points. Nothing is trimmed, case-folded, Unicode-normalized or
+  converted: `pro` does not match `Pro` or `pro` with a space after it, `7` does not match `007`, and `é` written as
+  U+00E9 and as `e` + U+0301 are different. A string that is not valid Unicode is unspecified.
+- Rules are read whether or not there is a targeting key. Without a usable one, a rule on another attribute still
+  matches; only the rollout at the end needs one.
+- An attribute never causes an error, whatever its type: the answer has no error code. With one, the SDK would replace
+  the value with the caller's default, so one odd attribute could switch the flag on for a caller passing `true`.
+
+#### Plain flagd on the same file
+
+flagd can read a `/v3/` file by itself. flagd 0.18.2, 0.19.0 and 0.20.0 match a targeted flag's rules as this page does,
+except when the attribute is a **number** under "is one of". Their JSON Logic `in` compares a number with each value
+read as a number, so there:
+
+- a number matches every value that reads as the same number: `1` matches `"1"`, and `7` matches `"007"`;
+- the number `0` also matches every value that is not a number: `plan: 0` matches `["pro"]`.
+
+This holds for a numeric `targetingKey` too, and such a match comes before the rollout. A Satee provider matches strings
+only, so in each of these cases its rule does not match. "contains" has no such difference, and neither has flagd-core
+JS 5.0.0. An app gets the same answers from plain flagd and from a Satee provider when it passes these attributes, IDs
+included, as strings.
+
 ### Rollout bucketing
 
-Source: owner decision, 2026-12-02, for this whole section.
+Source: owner decision, 2026-12-02, for this whole section, except that a targeted flag's rollout follows it too, which
+is Satee's rule, 2026-12-31.
 
 Given the flag key F, the flag's key in the file's `flags` object, and the targeting key K, both Unicode strings, a
-rolled-out flag with share N gives:
+rolled-out flag with share N, or a targeted flag that ends in a rollout with share N and has no matching rule, gives:
 
 1. **Input.** The bytes `0x82 ‖ text(F) ‖ text(K)`: the CBOR encoding of the array `[F, K]`. `0x82` is a CBOR array of
    two items. `text(s)` is a CBOR text string: the UTF-8 bytes of `s`, exactly as given, after a header for their
@@ -356,6 +475,8 @@ header changes, and keys that are not ASCII.
 
 What follows from it:
 
+- Rules in front of a rollout do not move anyone in it: a caller no rule matches gets the same variant as from the flag
+  rolled out to that share without rules.
 - A key always lands in the same bucket for a given flag, in every provider and process.
 - Raising N only adds keys: a key `on` at N is `on` at every higher share. Lowering N only removes them.
 - The flag key is part of the input, so two flags at the same share are `on` for independent sets of keys, not the
@@ -412,11 +533,12 @@ category is up to the harness and its provider.
 A public-key provider runs in an app on its users' devices, such as a web page, and reads the environment's public file
 with its public key. Anyone with the app can read both. A public-key provider follows every rule above, except where
 this section replaces one. Checking a file, Evaluation and Rollout bucketing hold unchanged, so a public-key provider
-gives the same value, variant and reason as a server provider for every flag and targeting key. Source: owner (bucketing
-a visitor exactly as the server providers would).
+gives the same value, variant and reason as a server provider for every public flag and evaluation context. Source:
+owner (bucketing a visitor exactly as the server providers would); Satee's rule, 2026-12-31 (rules).
 
-A public-key provider's request carries nothing about its user: no targeting key, no cookies or other credentials, and
-no identifier. Source: owner (plain GETs with no targeting key, cookies or identifiers).
+A public-key provider's request carries nothing about its user: no targeting key or other attribute, no cookies or other
+credentials, and no identifier. Rules are matched on the device. Source: owner (plain GETs with no targeting key,
+cookies or identifiers); Satee's rule, 2026-12-31 (attributes).
 
 A browser provider also follows Browser providers below. Where Browser providers replaces The flag file request, Polling
 and Retry-After, a public-key provider that is not a browser provider follows them as a server provider does: it sends
@@ -453,14 +575,28 @@ server provider's request rules outside a browser).
 
 ### The public file
 
-- A public-key provider reads `<host>/v2/<path_id>/flags.json`, where `path_id` is the first 32 lowercase hex characters
-  of `SHA-256("satee-public-flags-v1:" + body)` and `body` is the public key's body. The label differs from the server
-  key's `satee-flags-v1:`, so a public file's path is never a server file's, even for two keys with the same body.
-  There is no public file under `/v1/`. Source: contract.
-- The public file is in the `/v2/` format and holds only the flags marked public in that environment, with the same
-  `metadata.revision` as its server file. An environment with no public flags serves `"flags": {}`. Source: contract.
-- A change to a flag that is not public raises the revision of the public file too, with no public flag changed. Such a
-  file is accepted with no changed keys, so it emits nothing (see Status and events). Source: contract.
+- A public-key provider reads `<host>/v3/<public_path_id>/flags.json`, where `public_path_id` is the first 32 lowercase
+  hex characters of `SHA-256("satee-public-flags-v1:" + body)` and `body` is the public key's body. The label differs
+  from the server key's `satee-flags-v1:`, so a public file's path is never a server file's, even for two keys with the
+  same body. Source: contract (the path ID); Satee's rule, 2026-12-31 (the `/v3/` file).
+- The public file is also published under `/v2/`, for public-key providers released before targeting, where a targeted
+  flag appears as it does in the server's `/v2/` file (see The flag file request). They read
+  `<host>/v2/<public_path_id>/flags.json`. There is no public file under `/v1/`. Source: contract; Satee's rule,
+  2026-12-31 (targeted flags).
+- The public file is in the `/v3/` format and holds only the flags marked public in that environment. An environment
+  with no public flags serves `"flags": {}`. Source: contract; Satee's rule, 2026-12-31 (the `/v3/` format).
+- **The public file holds each public flag's rules in full, with every attribute name and every value, and anyone with
+  the public key can read them.** The key is in the app, so that is anyone with the app. A value that identifies a
+  person, such as a user ID or an email address, is as public as the flag. Source: Satee's rule, 2026-12-31.
+- Its `metadata` is its own, not its server file's: a public file and its server file can hold different revisions, and
+  a provider never compares the two. The revision rises only when the public flags change: one is created, deleted, made
+  public or no longer public, switched, or given another share or other rules. A change to a flag that is not public
+  leaves the public file as it was, so the public key does not show when or how often the environment changes. The
+  `/v2/` and `/v3/` public files share one revision. Source: contract; Satee's rule, 2026-12-31 (rules, and the shared
+  revision). Until 2026-12-03 the public file had its server file's revision, which rose with a change to any flag.
+  Source of that rule: contract.
+- A public file with a higher revision and the same flags is accepted with no changed keys, so it emits nothing (see
+  Status and events). Source: contract.
 
 ### Visibility
 
@@ -510,6 +646,9 @@ where it doesn't); owner decision, 2026-12-02, for the rest of this section.
   applies from the file after it. A copy outlives the app being closed and loaded again, so a floor taken from it could
   hold every returning user to old flags; reloading the app heals a public-key provider as a restart heals a server
   provider. Accepting a lower revision this way is logged at `debug` or not at all.
+- A copy saved before the app's provider was upgraded can be a `/v2/` file, with the same revision as the `/v3/` file
+  but no rules. So the first file from the network replaces the copy's flags, and is compared with them flag by flag,
+  even when the two revisions are equal. Source: Satee's rule, 2026-12-31.
 - The first file from the network is compared with the copy's flags: it emits `PROVIDER_CONFIGURATION_CHANGED` with
   every key that changed (see Status and events), and nothing when none did. A first file loaded without a copy still
   emits no `PROVIDER_CONFIGURATION_CHANGED`.
@@ -517,7 +656,8 @@ where it doesn't); owner decision, 2026-12-02, for the rest of this section.
 - Where storage throws on every access or does not exist, the provider works from memory for as long as the app runs.
   Where only writes throw, it still starts from the copy and keeps working when a write fails. Either way it never
   throws for storage and logs storage failures at `debug` or not at all.
-- The copy is the public file, the same bytes anyone with the key can fetch, and holds nothing about the user.
+- The copy is the public file, the same bytes anyone with the key can fetch, rules included. The provider adds nothing
+  about the user to it: no targeting key and no attribute.
 
 ### Missing-flag warning
 
@@ -548,9 +688,9 @@ read; every other rule there still holds. They also add what the web SDK asks of
   preflight, which the edge refuses, and browsers drop a `User-Agent` set by script or preflight it. The browser adds
   `Origin` itself, which the edge accepts.
 - The browser's HTTP cache sends `If-None-Match` itself, and when the edge answers `304` it hands the provider a `200`
-  with the cached file. Page script cannot read the `ETag` header. So a browser provider sees every successful poll as
-  a `200` with a file, and judges it by its revision and flags alone: the same revision as the held file is accepted
-  with no changed keys. Source: contract.
+  with the cached file. Page script cannot read the `ETag` header. So a browser provider sees every successful poll as a
+  `200` with a file, and judges it by its revision and flags alone: the same revision as the held file is accepted with
+  no changed keys, except for the first file after a stored copy (see The stored copy). Source: contract.
 - A browser provider tells the latest rejected file by its body, not its `ETag`: a `200` whose body is byte for byte
   the remembered file's is that file served again (see Polling). With bad files A, B, A served in turn, the second A is
   logged as rejected again, even when A and B are rejected for the same reason. Source: owner decision, 2026-12-02.
@@ -560,11 +700,12 @@ read; every other rule there still holds. They also add what the web SDK asks of
 
 #### Context changes
 
-Source: owner (follows the web SDK's conventions); owner decision, 2026-12-02, for the rest of this section.
+Source: owner (follows the web SDK's conventions); owner decision, 2026-12-02, for the rest of this section, except that
+attributes are read as the targeting key is, which is Satee's rule, 2026-12-31.
 
 - The web SDK holds one evaluation context, which the host changes when its visitor changes. A browser provider reads
-  the targeting key from the context handed to each evaluation, so a context change needs no request and reloads
-  nothing. While the provider is `READY` it emits nothing for it.
+  the targeting key and the attributes from the context handed to each evaluation, so a context change needs no request
+  and reloads nothing. While the provider is `READY` it emits nothing for it.
 - The web SDK sets a provider's status to `READY` on every context change, whatever it was. So after a context change
   while `STALE`, `ERROR` or `FATAL`, the provider emits that state's event once more: `PROVIDER_STALE`, or
   `PROVIDER_ERROR` with the `errorCode` it last carried. The status is back to what it was by the time that event has
