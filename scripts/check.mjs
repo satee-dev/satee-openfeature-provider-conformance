@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { bucket, bucketingInput, bucketOfHash, murmurHash3x86_32 } from "./bucket.mjs";
+import { evaluateRollout, evaluateRules, isValidTargeting, parseRules, rolloutShare } from "./targeting.mjs";
 
 const root = join(import.meta.dirname, "..");
 const errors = [];
@@ -47,7 +48,7 @@ const SERVER_LABEL = "satee-flags-v1:";
 const PUBLIC_LABEL = "satee-public-flags-v1:";
 
 const pathUnder = (label, body) =>
-  `/v2/${createHash("sha256").update(`${label}${body}`).digest("hex").slice(0, 32)}/flags.json`;
+  `/v3/${createHash("sha256").update(`${label}${body}`).digest("hex").slice(0, 32)}/flags.json`;
 const pathFor = (body) => pathUnder(SERVER_LABEL, body);
 
 function classifyKey({ option, env }) {
@@ -114,7 +115,7 @@ function checkPathIdVectors(path, label) {
   for (const vector of data.vectors) {
     const expected = pathUnder(label, vector.body);
     if (vector.path !== expected) fail(`${path} ${vector.body}`, `path should be ${expected}`);
-    if (vector.path !== `/v2/${vector.pathId}/flags.json`) fail(`${path} ${vector.body}`, "path does not hold pathId");
+    if (vector.path !== `/v3/${vector.pathId}/flags.json`) fail(`${path} ${vector.body}`, "path does not hold pathId");
   }
   return data.vectors.map((v) => v.body);
 }
@@ -216,28 +217,19 @@ function ruleProblems(file) {
     const onAndOff = isObject(variants) && Object.keys(variants).sort().join() === "off,on";
     if (!onAndOff || variants.on !== true || variants.off !== false) problems.add("variants");
     if (flag.defaultVariant !== "on" && flag.defaultVariant !== "off") problems.add("default-variant");
-    if ("targeting" in flag && (rolloutShare(flag.targeting) === undefined || flag.defaultVariant !== "off")) {
+    if ("targeting" in flag && (!isValidTargeting(flag.targeting) || flag.defaultVariant !== "off")) {
       problems.add("targeting");
     }
   }
   return [...problems];
 }
 
-const isWeight = (value) => Number.isInteger(value) && value >= 0;
-
-function rolloutShare(targeting) {
-  if (!isObject(targeting) || Object.keys(targeting).join() !== "fractional") return undefined;
-  const buckets = targeting.fractional;
-  if (!Array.isArray(buckets) || buckets.length !== 2) return undefined;
-  const [on, off] = buckets;
-  if (!Array.isArray(on) || on.length !== 2 || on[0] !== "on" || !isWeight(on[1])) return undefined;
-  if (!Array.isArray(off) || off.length !== 2 || off[0] !== "off" || !isWeight(off[1])) return undefined;
-  return on[1] + off[1] === 100 ? on[1] : undefined;
-}
-
 function expectedEvaluation(flag) {
   if (flag.state === "DISABLED") return { reason: "DISABLED" };
-  if ("targeting" in flag) return { rollout: rolloutShare(flag.targeting) };
+  if ("targeting" in flag) {
+    const share = rolloutShare(flag.targeting);
+    return share === undefined ? { targeted: true } : { rollout: share };
+  }
   return { value: flag.variants[flag.defaultVariant], variant: flag.defaultVariant, reason: "STATIC" };
 }
 
@@ -448,6 +440,43 @@ function checkRolloutVectors10000(coveredByFlag) {
   }
 }
 
+function checkTargetingVectors(manifest) {
+  const path = "vectors/targeting.json";
+  const data = validate(path, "schema/targeting.schema.json");
+  if (!data || !manifest) return;
+  const listed = data.flags.map(({ fixture, flag }) => `${fixture} ${flag}`);
+  failOnRepeats(path, listed);
+  const targeted = manifest.fixtures.flatMap(({ file, flags = {} }) =>
+    Object.keys(flags).filter((flag) => flags[flag].targeted).map((flag) => `${file} ${flag}`),
+  );
+  for (const entry of targeted) if (!listed.includes(entry)) fail(path, `${entry} is targeted but has no vectors`);
+  for (const { fixture, flag, vectors } of data.flags) {
+    const where = `${path} ${fixture} ${flag}`;
+    if (!targeted.includes(`${fixture} ${flag}`)) {
+      fail(where, "is not a targeted flag of an accepted fixture in the manifest");
+      continue;
+    }
+    failOnRepeats(where, vectors.map((v) => v.id));
+    const rules = parseRules(readJson(`fixtures/flag-files/${fixture}`).flags[flag]?.targeting);
+    if (!rules) {
+      fail(where, "the fixture's flag is not targeted");
+      continue;
+    }
+    for (const vector of vectors) checkTargetingVector(`${where} ${vector.id}`, flag, rules, vector);
+  }
+}
+
+function checkTargetingVector(where, flag, rules, { context, requires, expect }) {
+  const needsCapability = "targetingKey" in context && typeof context.targetingKey !== "string";
+  if (needsCapability !== Boolean(requires)) {
+    fail(where, "requires non-string-targeting-key exactly when targetingKey is not a string");
+  }
+  const { value, variant, reason } = evaluateRules(flag, rules, context);
+  if (expect.value !== value || expect.variant !== variant || expect.reason !== reason) {
+    fail(where, `expect should be ${JSON.stringify({ value, variant, reason })}`);
+  }
+}
+
 const ASSERTION_CAPABILITY = { expectStatus: "status", expectEvents: "events", expectLogs: "logs" };
 
 function mentionsStale(step) {
@@ -455,12 +484,6 @@ function mentionsStale(step) {
   if (step.step === "expectEvents") return step.events.some((event) => event.type === "PROVIDER_STALE");
   if (step.step === "expectLogs") return step.lines.some((line) => line.category === "stale");
   return false;
-}
-
-function expectedRolloutEvaluation(flag, share, targetingKey) {
-  if (typeof targetingKey !== "string" || targetingKey === "") return { value: false, reason: "DEFAULT", variant: "off" };
-  const variant = bucket(flag, targetingKey) < share ? "on" : "off";
-  return { value: variant === "on", reason: "TARGETING_MATCH", variant };
 }
 
 // The last accepted file served is the one held once a rollout evaluation runs, since every such step follows the
@@ -471,8 +494,8 @@ function checkRolloutEvaluation(where, step, servedEntry) {
   if (share === undefined || step.type !== "boolean") {
     return fail(where, `${step.expect.reason} needs a boolean evaluation of a flag the served file rolls out`);
   }
-  const expected = expectedRolloutEvaluation(step.flag, share, step.targetingKey);
-  const actual = { value: step.expect.value, reason: step.expect.reason, variant: step.expect.variant };
+  const expected = evaluateRollout(step.flag, share, step.targetingKey);
+  const actual = { value: step.expect.value, variant: step.expect.variant, reason: step.expect.reason };
   if (JSON.stringify(actual) !== JSON.stringify(expected)) fail(where, `expect should be ${JSON.stringify(expected)}`);
 }
 
@@ -601,6 +624,7 @@ checkPublicKeyVectors();
 const publicBodies = checkPathIdTables();
 const manifest = checkFlagFiles();
 checkRolloutVectors(manifest);
+checkTargetingVectors(manifest);
 checkScenarios(manifest, publicBodies);
 
 if (errors.length > 0) {
