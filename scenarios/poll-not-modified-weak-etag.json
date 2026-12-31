@@ -1,0 +1,143 @@
+{
+  "id": "poll-not-modified-weak-etag",
+  "title": "Sends a weak ETag back unchanged, and a 304 for it keeps the flags",
+  "sdkKey": "satee_server_7Rq2mXv9KpL4nTz8WbY3cHd6",
+  "steps": [
+    {
+      "step": "serve",
+      "file": {
+        "fixture": "valid/r42.json",
+        "etag": "W/\"r42\""
+      }
+    },
+    {
+      "step": "start"
+    },
+    {
+      "step": "expectRequests",
+      "count": 1,
+      "each": {
+        "path": "/v2/b0c0c965477220edb232a9cabcfb54fc/flags.json",
+        "headers": {
+          "User-Agent": {
+            "pattern": "^satee-openfeature-[a-z0-9]+/[0-9][0-9A-Za-z.+-]*$"
+          }
+        },
+        "absentHeaders": [
+          "If-None-Match"
+        ]
+      }
+    },
+    {
+      "step": "expectStartup",
+      "completed": true
+    },
+    {
+      "step": "expectStatus",
+      "status": "READY",
+      "requires": [
+        "status"
+      ]
+    },
+    {
+      "step": "expectEvents",
+      "events": [
+        {
+          "type": "PROVIDER_READY"
+        }
+      ],
+      "requires": [
+        "events"
+      ]
+    },
+    {
+      "step": "expectLogs",
+      "lines": [],
+      "requires": [
+        "logs"
+      ]
+    },
+    {
+      "step": "advance",
+      "ms": 4999
+    },
+    {
+      "step": "expectRequests",
+      "count": 0
+    },
+    {
+      "step": "advance",
+      "ms": 1
+    },
+    {
+      "step": "expectRequests",
+      "count": 1,
+      "each": {
+        "path": "/v2/b0c0c965477220edb232a9cabcfb54fc/flags.json",
+        "headers": {
+          "If-None-Match": "W/\"r42\"",
+          "User-Agent": {
+            "pattern": "^satee-openfeature-[a-z0-9]+/[0-9][0-9A-Za-z.+-]*$"
+          }
+        }
+      }
+    },
+    {
+      "step": "expectStatus",
+      "status": "READY",
+      "requires": [
+        "status"
+      ]
+    },
+    {
+      "step": "expectEvents",
+      "events": [],
+      "requires": [
+        "events"
+      ]
+    },
+    {
+      "step": "expectLogs",
+      "lines": [],
+      "requires": [
+        "logs"
+      ]
+    },
+    {
+      "step": "evaluate",
+      "flag": "new-checkout",
+      "type": "boolean",
+      "default": false,
+      "expect": {
+        "value": true,
+        "reason": "STATIC",
+        "variant": "on"
+      }
+    },
+    {
+      "step": "advance",
+      "ms": 4999
+    },
+    {
+      "step": "expectRequests",
+      "count": 0
+    },
+    {
+      "step": "advance",
+      "ms": 1
+    },
+    {
+      "step": "expectRequests",
+      "count": 1,
+      "each": {
+        "path": "/v2/b0c0c965477220edb232a9cabcfb54fc/flags.json",
+        "headers": {
+          "If-None-Match": "W/\"r42\"",
+          "User-Agent": {
+            "pattern": "^satee-openfeature-[a-z0-9]+/[0-9][0-9A-Za-z.+-]*$"
+          }
+        }
+      }
+    }
+  ]
+}

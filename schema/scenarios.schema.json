@@ -14,7 +14,7 @@
       "uniqueItems": true,
       "items": { "enum": ["status", "events", "stale", "logs", "non-string-targeting-key", "request-headers", "retry-after", "visibility", "storage", "development-warning", "context"] }
     },
-    "etag": { "type": "string", "pattern": "^\"[\\x21\\x23-\\x7e]+\"$" },
+    "etag": { "type": "string", "pattern": "^(W/)?\"[\\x21\\x23-\\x7e]+\"$" },
     "headerValue": {
       "oneOf": [
         { "type": "string", "description": "The header has exactly this value." },
@@ -96,7 +96,7 @@
         "properties": { "step": { "enum": ["serve", "start", "advance", "hide", "show", "setContext", "expectStartup", "expectStorage", "expectRequests", "evaluate", "expectStatus", "expectEvents", "expectLogs"] } },
         "oneOf": [
           {
-            "description": "From now on the server answers every request this way, until the next serve. A file is answered 304 with no body when the request's If-None-Match equals its ETag, otherwise 200 with the fixture's bytes, its ETag and Content-Type: application/json. A status is answered with that code and an empty body, and with a Retry-After header when retryAfter is given. Hang accepts the request and never answers. To a browser provider the ETag header is left out, and a harness without retry-after sends no Retry-After header.",
+            "description": "From now on the server answers every request this way, until the next serve. A file is answered 304 with no body when the request's If-None-Match is its ETag byte for byte, W/ included, otherwise 200 with the fixture's bytes, its ETag and Content-Type: application/json. A status is answered with that code and an empty body, and with a Retry-After header when retryAfter is given. Hang accepts the request and never answers. To a browser provider the ETag header is left out, and a harness without retry-after sends no Retry-After header.",
             "required": ["step"],
             "additionalProperties": false,
             "properties": {
