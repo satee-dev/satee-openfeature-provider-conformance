@@ -92,6 +92,8 @@ This section is about a server provider's key. A public-key provider's is under 
 - The edge sends an `ETag` with every `200`. A `200` without one is unspecified, except whether its rejection is logged
   (see Polling). Source: contract (an `ETag` on every `200`); owner decision, 2026-12-01 (logging a rejection without
   one).
+- The `ETag` may be weak (`W/"..."`), as it is when the edge compresses the file. The provider sends it back with its
+  `W/`, unchanged like any other. Source: owner decision, 2026-12-31.
 - A request that has not delivered its whole body 5 s after it was sent is abandoned and counts as a failed poll.
   Source: owner decision, 2026-11-30.
 - There is never more than one request in flight. Source: owner decision, 2026-11-30.

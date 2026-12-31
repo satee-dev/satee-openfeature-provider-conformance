@@ -14,7 +14,7 @@
       "uniqueItems": true,
       "items": { "enum": ["status", "events", "stale", "logs", "non-string-targeting-key", "request-headers", "retry-after", "visibility", "storage", "development-warning", "context"] }
     },
-    "etag": { "type": "string", "pattern": "^\"[\\x21\\x23-\\x7e]+\"$" },
+    "etag": { "type": "string", "pattern": "^(W/)?\"[\\x21\\x23-\\x7e]+\"$" },
     "headerValue": {
       "oneOf": [
         { "type": "string", "description": "The header has exactly this value." },
