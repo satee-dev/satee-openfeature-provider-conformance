@@ -202,6 +202,12 @@
               "type": { "enum": ["boolean", "string", "number", "object"] },
               "default": {},
               "targetingKey": { "$ref": "#/$defs/targetingKey" },
+              "attributes": {
+                "type": "object",
+                "description": "The attributes of the evaluation context beside its targeting key, each a member with the attribute's name and value, of any JSON type. Left out, it has none.",
+                "minProperties": 1,
+                "properties": { "targetingKey": false }
+              },
               "requires": { "$ref": "#/$defs/capabilities" },
               "expect": {
                 "type": "object",

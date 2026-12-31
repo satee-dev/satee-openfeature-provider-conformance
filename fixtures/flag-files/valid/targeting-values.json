@@ -1,0 +1,223 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "metadata": {
+    "revision": 58,
+    "publishedAt": "2026-12-31T10:00:00Z"
+  },
+  "flags": {
+    "contains": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "some": [
+              {
+                "merge": [
+                  {
+                    "var": "groups"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "pro"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "Team"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "007"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "1"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "true"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "null"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "undefined"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "[object Object]"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "a,b"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      " padded "
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      " "
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "café"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "say \"hi\""
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "C:\\temp\\new"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "ключ"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "🚀"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": ""
+                      },
+                      "last"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    },
+    "is-one-of": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "plan"
+              },
+              [
+                "pro",
+                "Team",
+                "007",
+                "1",
+                "true",
+                "null",
+                "undefined",
+                "[object Object]",
+                "a,b",
+                " padded ",
+                " ",
+                "café",
+                "say \"hi\"",
+                "C:\\temp\\new",
+                "ключ",
+                "🚀",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "last"
+              ]
+            ]
+          },
+          "on",
+          null
+        ]
+      }
+    }
+  }
+}

@@ -183,6 +183,3522 @@
             "variant": "off",
             "reason": "DEFAULT"
           }
+        },
+        {
+          "id": "contains-match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-attributes-in-rollout",
+          "context": {
+            "targetingKey": "user-00040"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "other-types-in-rollout",
+          "context": {
+            "targetingKey": "user-00040",
+            "plan": [
+              "pro"
+            ],
+            "groups": {
+              "beta": "beta"
+            }
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "other-types-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              "pro"
+            ],
+            "groups": {
+              "beta": "beta"
+            }
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "number-attribute-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 0
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "empty-key-match",
+          "context": {
+            "targetingKey": "",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "empty-key-no-match",
+          "context": {
+            "targetingKey": "",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-key-match",
+          "context": {
+            "targetingKey": 5,
+            "plan": "pro"
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "boolean-key-no-match",
+          "context": {
+            "targetingKey": true,
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-values.json",
+      "flag": "is-one-of",
+      "vectors": [
+        {
+          "id": "first-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "last"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "digits",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "007"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "spaces-around",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": " padded "
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "one-space",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": " "
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "composed-accent",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "café"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "quotes",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "say \"hi\""
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "backslashes",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "C:\\temp\\new"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "non-ascii",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "ключ"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "outside-bmp",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "🚀"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "128-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "longer-than-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro-plus"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "ends-with-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "non-pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "part-of-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pr"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "upper-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "PRO"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "lower-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "upper-case-non-ascii",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "КЛЮЧ"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "space-after",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro "
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "space-before",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": " pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "line-break-after",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro\n"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "without-spaces-around",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "padded"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "decomposed-accent",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "café"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "without-accent",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "cafe"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "full-width",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "ｐｒｏ"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "digits-without-zeros",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "7"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "without-quotes",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "say hi"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "backslashes-doubled",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "C:\\\\temp\\\\new"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "other-outside-bmp",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "🚁"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "127-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "129-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty-string",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": ""
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-0",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 0
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-1",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 1
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-7",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 7
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-2",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 2
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-true",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": true
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-false",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": false
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "null",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": null
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "missing",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "attribute-in-other-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "Plan": "pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "list",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "list-of-two",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              "a",
+              "b"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": []
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "nested-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              [
+                "pro"
+              ]
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "object",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": {
+              "pro": "pro"
+            }
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-values.json",
+      "flag": "contains",
+      "vectors": [
+        {
+          "id": "first-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "last"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "digits",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "007"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "spaces-around",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              " padded "
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "one-space",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              " "
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "composed-accent",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "café"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "quotes",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "say \"hi\""
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "backslashes",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "C:\\temp\\new"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "non-ascii",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "ключ"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "outside-bmp",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "🚀"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "128-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "one-string",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "one-string-last-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "last"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "first-entry",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pro",
+              "other"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-entry",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "other",
+              "another",
+              "last"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "entry-after-other-types",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              0,
+              7.5,
+              true,
+              null,
+              {
+                "pro": "pro"
+              },
+              [
+                "nested"
+              ],
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "same-entry-twice",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pro",
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "longer-than-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pro-plus"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "ends-with-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "non-pro"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "part-of-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pr"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "upper-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "PRO"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "lower-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "team"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "upper-case-non-ascii",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "КЛЮЧ"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "space-after",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pro "
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "space-before",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              " pro"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "line-break-after",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "pro\n"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "without-spaces-around",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "padded"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "decomposed-accent",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "café"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "without-accent",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "cafe"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "full-width",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "ｐｒｏ"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "digits-without-zeros",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "7"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "without-quotes",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "say hi"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "backslashes-doubled",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "C:\\\\temp\\\\new"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "other-outside-bmp",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "🚁"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "127-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "129-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty-string",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              ""
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "one-string-longer-than-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "pro-plus"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "one-string-part-of-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "pr"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "one-string-upper-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "PRO"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "one-string-space-after",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "pro "
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "one-string-joined",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "pro,last"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "one-string-empty",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": ""
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "no-entry-matches",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "other",
+              "another"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": []
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "nested-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              [
+                "pro"
+              ]
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "nested-list-after-entry",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "other",
+              [
+                "pro",
+                "last"
+              ]
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "joined-entries",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "a",
+              "b"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "entry-number-0",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              0
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "entry-number-1",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              1
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "entry-number-7",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              7
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "entry-true",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              true
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "entry-null",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              null
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "entry-object",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              {
+                "pro": "pro"
+              }
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-0",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": 0
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-1",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": 1
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-7",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": 7
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-true",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": true
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-false",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": false
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "null",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": null
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "missing",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "attribute-in-other-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "Groups": [
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "object",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": {
+              "pro": "pro"
+            }
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "object-like-a-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": {
+              "0": "pro",
+              "length": 1
+            }
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-forms.json",
+      "flag": "is-one-of-one-value",
+      "vectors": [
+        {
+          "id": "match",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-match",
+          "context": {
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "part-of-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "ro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "no-match",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "free"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-forms.json",
+      "flag": "contains-one-value",
+      "vectors": [
+        {
+          "id": "match",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "ops",
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-match",
+          "context": {
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "empty-key-match",
+          "context": {
+            "targetingKey": "",
+            "groups": "beta"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "part-of-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": "bet"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "no-match",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-forms.json",
+      "flag": "repeated-value",
+      "vectors": [
+        {
+          "id": "is-one-of-repeated",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "is-one-of-after-repeated",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-repeated",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-after-repeated",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "staff"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-forms.json",
+      "flag": "attribute-names",
+      "vectors": [
+        {
+          "id": "64-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "every-kind-of-character",
+          "context": {
+            "targetingKey": "user-00000",
+            "_My-attribute_2": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-64-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-every-kind-of-character",
+          "context": {
+            "targetingKey": "user-00000",
+            "_My-attribute_2": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "63-characters",
+          "context": {
+            "targetingKey": "user-00000",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "other-case",
+          "context": {
+            "targetingKey": "user-00000",
+            "_my-attribute_2": "pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-forms.json",
+      "flag": "inherited-names",
+      "vectors": [
+        {
+          "id": "is-one-of-passed",
+          "context": {
+            "targetingKey": "user-00000",
+            "constructor": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains-passed",
+          "context": {
+            "targetingKey": "user-00000",
+            "constructor": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "has-own-property-passed",
+          "context": {
+            "targetingKey": "user-00000",
+            "hasOwnProperty": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "not-passed",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "other-attribute-passed",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-forms.json",
+      "flag": "several-rules",
+      "vectors": [
+        {
+          "id": "first-rule",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "second-rule-same-attribute",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "third-rule",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-rule",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ],
+            "region": "eu"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-rule-after-other-types",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": 5,
+            "groups": {
+              "beta": true
+            },
+            "region": "eu"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "every-rule",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro",
+            "groups": [
+              "beta",
+              "staff"
+            ],
+            "region": "eu"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-rule",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ],
+            "region": "us"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "values-of-other-rules",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "beta",
+            "groups": [
+              "pro"
+            ],
+            "region": "staff"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-long-lists.json",
+      "flag": "is-one-of-1000",
+      "vectors": [
+        {
+          "id": "first-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "customer": "customer-0000"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "value-500",
+          "context": {
+            "targetingKey": "user-00000",
+            "customer": "customer-0499"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "customer": "customer-0999"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "customer": "customer-1000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "part-of-values",
+          "context": {
+            "targetingKey": "user-00000",
+            "customer": "customer-"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-long-lists.json",
+      "flag": "contains-1000",
+      "vectors": [
+        {
+          "id": "first-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "customer-0000"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "value-500",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "customer-0499"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "last-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "ops",
+              "customer-0999"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-value",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "customer-1000"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "part-of-values",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "customer-"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-key.json",
+      "flag": "key-is-one-of",
+      "vectors": [
+        {
+          "id": "match",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "match-digits",
+          "context": {
+            "targetingKey": "007"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "match-non-ascii",
+          "context": {
+            "targetingKey": "ключ-пользователя"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match",
+          "context": {
+            "targetingKey": "user-00040"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "part-of-value",
+          "context": {
+            "targetingKey": "user-0000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "longer-than-value",
+          "context": {
+            "targetingKey": "user-000001"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "upper-case",
+          "context": {
+            "targetingKey": "USER-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "missing",
+          "context": {},
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty",
+          "context": {
+            "targetingKey": ""
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-5",
+          "context": {
+            "targetingKey": 5
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-7",
+          "context": {
+            "targetingKey": 7
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-0",
+          "context": {
+            "targetingKey": 0
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-true",
+          "context": {
+            "targetingKey": true
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "other-attribute",
+          "context": {
+            "plan": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-key.json",
+      "flag": "key-contains",
+      "vectors": [
+        {
+          "id": "match",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "match-digits",
+          "context": {
+            "targetingKey": "007"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "match-non-ascii",
+          "context": {
+            "targetingKey": "ключ-пользователя"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match",
+          "context": {
+            "targetingKey": "user-00040"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "part-of-value",
+          "context": {
+            "targetingKey": "user-0000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "longer-than-value",
+          "context": {
+            "targetingKey": "user-000001"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "upper-case",
+          "context": {
+            "targetingKey": "USER-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "missing",
+          "context": {},
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty",
+          "context": {
+            "targetingKey": ""
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-5",
+          "context": {
+            "targetingKey": 5
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-7",
+          "context": {
+            "targetingKey": 7
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-0",
+          "context": {
+            "targetingKey": 0
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-true",
+          "context": {
+            "targetingKey": true
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "other-attribute",
+          "context": {
+            "plan": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-key.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-in-rollout",
+          "context": {
+            "targetingKey": "user-00040"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "missing",
+          "context": {},
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty",
+          "context": {
+            "targetingKey": ""
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-5",
+          "context": {
+            "targetingKey": 5
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-0",
+          "context": {
+            "targetingKey": 0
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-true",
+          "context": {
+            "targetingKey": true
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "no-match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00275"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-key.json",
+      "flag": "rollout-5",
+      "vectors": [
+        {
+          "id": "match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-in-rollout",
+          "context": {
+            "targetingKey": "user-00275"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "missing",
+          "context": {},
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty",
+          "context": {
+            "targetingKey": ""
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-5",
+          "context": {
+            "targetingKey": 5
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-0",
+          "context": {
+            "targetingKey": 0
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "boolean-true",
+          "context": {
+            "targetingKey": true
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "no-match-outside-rollout",
+          "context": {
+            "targetingKey": "user-00040"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-rollout-0.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "is-one-of",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-match",
+          "context": {
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-no-match",
+          "context": {
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty-key-no-match",
+          "context": {
+            "targetingKey": "",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-key-no-match",
+          "context": {
+            "targetingKey": 5,
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "bucket-0-no-match",
+          "context": {
+            "targetingKey": "user-00040",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "bucket-99-no-match",
+          "context": {
+            "targetingKey": "user-00085",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-rollout-100.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "is-one-of",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "contains",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-match",
+          "context": {
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "keyless-no-match",
+          "context": {
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "empty-key-no-match",
+          "context": {
+            "targetingKey": "",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "number-key-no-match",
+          "context": {
+            "targetingKey": 5,
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "requires": [
+            "non-string-targeting-key"
+          ],
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        },
+        {
+          "id": "bucket-0-no-match",
+          "context": {
+            "targetingKey": "user-00040",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "bucket-99-no-match",
+          "context": {
+            "targetingKey": "user-00085",
+            "plan": "free",
+            "groups": [
+              "ops"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "attribute-changed",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "tier-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "tier": "pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "attribute-changed",
+      "vectors": [
+        {
+          "id": "tier-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "tier": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "condition-changed",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "plan-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "condition-changed",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "plan-list",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": [
+              "pro"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "rule-added",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "groups-beta",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "rule-added",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "groups-beta",
+          "context": {
+            "targetingKey": "user-00000",
+            "groups": [
+              "beta"
+            ]
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "rules-removed",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-attributes",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "value-added",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "plan-team",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "value-added",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "plan-team",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "rules-kept",
+      "vectors": [
+        {
+          "id": "plan-team",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-attributes",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "rules-kept",
+      "vectors": [
+        {
+          "id": "plan-team",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "team"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-attributes",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-user-00015",
+          "context": {
+            "targetingKey": "user-00015"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-user-00015",
+          "context": {
+            "targetingKey": "user-00015"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-form-before.json",
+      "flag": "rollout-5",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-user-00000",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-form-after.json",
+      "flag": "rollout-4",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-user-00000",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-form-after.json",
+      "flag": "rules-gained",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-attributes",
+          "context": {
+            "targetingKey": "user-00000"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-before.json",
+      "flag": "rollout-5",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-user-00046",
+          "context": {
+            "targetingKey": "user-00046"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "valid/targeting-after.json",
+      "flag": "rollout-5",
+      "vectors": [
+        {
+          "id": "plan-pro",
+          "context": {
+            "targetingKey": "user-00000",
+            "plan": "pro"
+          },
+          "expect": {
+            "value": true,
+            "variant": "on",
+            "reason": "TARGETING_MATCH"
+          }
+        },
+        {
+          "id": "no-match-user-00046",
+          "context": {
+            "targetingKey": "user-00046"
+          },
+          "expect": {
+            "value": false,
+            "variant": "off",
+            "reason": "DEFAULT"
+          }
         }
       ]
     }

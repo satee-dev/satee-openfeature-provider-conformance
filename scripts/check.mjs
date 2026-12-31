@@ -486,15 +486,25 @@ function mentionsStale(step) {
   return false;
 }
 
-// The last accepted file served is the one held once a rollout evaluation runs, since every such step follows the
+function contextAnswer(step, served, servedEntry) {
+  const listed = servedEntry?.flags?.[step.flag];
+  if (listed?.rollout !== undefined) return evaluateRollout(step.flag, listed.rollout, step.targetingKey);
+  if (!listed?.targeted) return undefined;
+  const rules = parseRules(readJson(`fixtures/flag-files/${served}`).flags[step.flag]?.targeting);
+  return rules && evaluateRules(step.flag, rules, { ...step.attributes, targetingKey: step.targetingKey });
+}
+
+// The last accepted file served is the one held once such an evaluation runs, since every such step follows the
 // poll that loads it; a step that does not is reported rather than checked against the wrong file.
-function checkRolloutEvaluation(where, step, servedEntry) {
-  if (!["TARGETING_MATCH", "DEFAULT"].includes(step.expect.reason)) return;
-  const share = servedEntry?.flags?.[step.flag]?.rollout;
-  if (share === undefined || step.type !== "boolean") {
-    return fail(where, `${step.expect.reason} needs a boolean evaluation of a flag the served file rolls out`);
+function checkContextEvaluation(where, step, served, servedEntry) {
+  if (step.expect.reason === "STATIC" && contextAnswer(step, served, servedEntry)) {
+    return fail(where, "STATIC needs a flag the served file neither rolls out nor targets");
   }
-  const expected = evaluateRollout(step.flag, share, step.targetingKey);
+  if (!["TARGETING_MATCH", "DEFAULT"].includes(step.expect.reason)) return;
+  const expected = step.type === "boolean" ? contextAnswer(step, served, servedEntry) : undefined;
+  if (expected === undefined) {
+    return fail(where, `${step.expect.reason} needs a boolean evaluation of a flag the served file rolls out or targets`);
+  }
   const actual = { value: step.expect.value, variant: step.expect.variant, reason: step.expect.reason };
   if (JSON.stringify(actual) !== JSON.stringify(expected)) fail(where, `expect should be ${JSON.stringify(expected)}`);
 }
@@ -522,7 +532,7 @@ function checkStep(where, step, scenario) {
       fail(where, "must require non-string-targeting-key");
     }
   }
-  if (step.step === "evaluate") checkRolloutEvaluation(where, step, entries.get(scenario.served));
+  if (step.step === "evaluate") checkContextEvaluation(where, step, scenario.served, entries.get(scenario.served));
   if (step.step === "serve" && step.file) {
     const { fixture, etag } = step.file;
     if (entries.get(fixture)?.expect === "accepted") scenario.served = fixture;
